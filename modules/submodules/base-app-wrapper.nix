@@ -84,7 +84,7 @@ let
           fi
           echo "steam-config-nix: applying winetricks verbs: $want"
           ${notify "Installing winetricks: $want..."}
-          if ${protontricksCmd} "''${STEAM_COMPAT_APP_ID:-${toString app.id}}" -q ${lib.escapeShellArgs app.winetricks}; then
+          if ${protontricksCmd} ${lib.escapeShellArg (toString app.id)} -q ${lib.escapeShellArgs app.winetricks}; then
             printf '%s' "$want" > "$marker"
             ${notify "winetricks installed: $want"}
           else
