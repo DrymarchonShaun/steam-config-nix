@@ -164,6 +164,7 @@
                 "620" = {
                   rawLaunchOptions = "MANGOHUD=1 %command% -vulkan";
                   winetricks = [ "vcrun2022" ];
+                  preWinetricksHook = "echo pre-winetricks";
                   prefixPath = "/mnt/prefixes/620";
                   desktopEntry.icon = "custom-icon";
                 };
@@ -573,6 +574,12 @@
           grep -F 'STEAM_COMPAT_DATA_PATH/pfx' ${strWrapper}
           grep -F 'protontricks' ${strWrapper}
           grep -F 'vcrun2022' ${strWrapper}
+          stepLine 'scn_pre_winetricks_hook() {' ${strWrapper}
+          stepLine 'echo pre-winetricks' ${strWrapper}
+          grep -F 'if ! scn_pre_winetricks_hook; then' ${strWrapper}
+          hookLine=$(grep -nF 'echo pre-winetricks' ${strWrapper} | cut -d: -f1)
+          installLine=$(grep -nF ' -q vcrun2022' ${strWrapper} | cut -d: -f1)
+          test "$hookLine" -lt "$installLine"
 
           # a relocated prefix is bound over the path steam picked, for protontricks
           grep -F -- '--bind "$STEAM_COMPAT_DATA_PATH" "$scn_compat_orig"' ${strWrapper}

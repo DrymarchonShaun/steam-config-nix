@@ -235,6 +235,19 @@ in
       '';
     };
 
+    preWinetricksHook = lib.mkOption {
+      type = types.lines;
+      default = "";
+      example = ''
+        test -n "$STEAM_COMPAT_DATA_PATH"
+      '';
+      description = ''
+        Extra bash code to run immediately before configured Winetricks verbs are installed or reapplied.
+
+        The hook runs only when the prefix exists and the Winetricks marker does not match the configured verbs. The Steam compatibility variables are available, but variables from `env` are not exported yet. If the hook fails, the wrapper stops instead of running Winetricks or launching the app.
+      '';
+    };
+
     desktopEntry = {
       enable = lib.mkOption {
         type = types.bool;

@@ -82,6 +82,16 @@ let
           if [ "$(cat "$marker" 2>/dev/null)" = "$want" ]; then
             return
           fi
+          ${lib.optionalString (app.preWinetricksHook != "") ''
+            scn_pre_winetricks_hook() {
+              ${app.preWinetricksHook}
+            }
+            if ! scn_pre_winetricks_hook; then
+              echo "steam-config-nix: pre-Winetricks hook failed, refusing to install verbs" >&2
+              ${notify "Pre-Winetricks hook failed for app ${toString app.id}"}
+              exit 1
+            fi
+          ''}
           echo "steam-config-nix: applying winetricks verbs: $want"
           ${notify "Installing winetricks: $want..."}
           if ${protontricksCmd} ${lib.escapeShellArg (toString app.id)} -q ${lib.escapeShellArgs app.winetricks}; then

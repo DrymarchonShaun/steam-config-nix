@@ -22,6 +22,9 @@ Verbs are installed at launch, not during a rebuild, so:
 
 - The app must use a compatibility tool.
 - It must have been launched at least once, so the prefix exists.
+- `preWinetricksHook` runs immediately before installation or reinstallation,
+  after the prefix is selected. It can prepare the prefix for a verb; if it
+  fails, the wrapper stops rather than starting Winetricks or the app.
 
 They will be re-applied whenever the verb list changes, so the first launch
 after a change will be slower, with a desktop notification while they install if
