@@ -122,6 +122,7 @@ let
     onSteamRunning = "wait";
     desktopUiScale = scale;
     displayRatesAsBits = true;
+    downloadSpeedLimit = 80000;
     libraryFolders = [ "/home/alice/lib2" ];
     globalCompatTool = "GE-Proton";
     apps."620" = {
@@ -184,6 +185,7 @@ let
     echo "== first run applies everything"
     run ${stateA}
     present '"DesktopUIScale"\s*"1.25"' "$config"
+    present '"DownloadThrottleKbps"\s*"80000"' "$config"
     present '"name"\s*"scn_tool"' "$config"
     absent 'user_tool' "$config"
     present '"displayratesasbits"\s*"1"' "$local"
@@ -233,6 +235,7 @@ let
     echo "== removal restores prior values"
     present '"DesktopUIScale"\s*"1"' "$config"
     present '"name"\s*"user_tool"' "$config"
+    absent DownloadThrottleKbps "$config"
     present '"displayratesasbits"\s*"0"' "$local"
     absent OverlayAppEnable "$local"
     absent BetaKey "$manifest"

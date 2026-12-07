@@ -57,7 +57,11 @@ let
   }
   // lib.filterAttrs (_: v: v != null) {
     globalCompatTool = compatToolValue cfg.defaultCompatTool;
-    inherit (cfg) displayRatesAsBits desktopUiScale;
+    inherit (cfg)
+      displayRatesAsBits
+      desktopUiScale
+      downloadSpeedLimit
+      ;
   }
   // {
     apps = lib.mapAttrs' (

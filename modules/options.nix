@@ -172,6 +172,15 @@ in
       '';
     };
 
+    downloadSpeedLimit = lib.mkOption {
+      type = with types; nullOr ints.unsigned;
+      default = null;
+      example = 80000;
+      description = ''
+        Download speed limit in Kbps (kilobits per second). `0` disables the limit. `null` leaves the existing Steam setting alone.
+      '';
+    };
+
     desktopEntries.enable = lib.mkOption {
       type = types.bool;
       default = false;

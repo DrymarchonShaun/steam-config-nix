@@ -15,6 +15,13 @@ const MAPPING: [&str; 5] = [
     "Steam",
     "CompatToolMapping",
 ];
+const SPEED_LIMIT: [&str; 5] = [
+    "InstallConfigStore",
+    "Software",
+    "Valve",
+    "Steam",
+    "DownloadThrottleKbps",
+];
 const SCALE: [&str; 3] = ["InstallConfigStore", "Accessibility", "DesktopUIScale"];
 
 pub fn format_g18(v: f64) -> String {
@@ -66,6 +73,9 @@ pub fn prepare(
     }
     if let Some(scale) = state.desktop_ui_scale {
         managed.set_leaf(&mut tree, &SCALE, &format_g18(scale as f32 as f64));
+    }
+    if let Some(limit) = state.download_speed_limit {
+        managed.set_leaf(&mut tree, &SPEED_LIMIT, &limit.to_string());
     }
     managed.revert(&mut tree);
     let delta = Delta::Keys(FILE.into(), managed.finish());
@@ -251,6 +261,27 @@ mod tests {
             Some("2")
         );
         assert!(record.keys.is_empty());
+    }
+
+    #[test]
+    fn writes_the_download_speed_limit_and_removes_it_again() {
+        let steam = temp("config-speed-limit");
+        let path = steam.join("config/config.vdf");
+        write(&path, CONFIG);
+        let key = [
+            "InstallConfigStore",
+            "Software",
+            "Valve",
+            "Steam",
+            "DownloadThrottleKbps",
+        ];
+        let mut record = Record::default();
+        apply(&steam, r#""downloadSpeedLimit": 0"#, &mut record);
+        let text = fs::read_to_string(&path).unwrap();
+        assert_eq!(value(&text, &key).as_deref(), Some("0"));
+        apply(&steam, "", &mut record);
+        assert!(record.keys.is_empty());
+        assert_eq!(fs::read_to_string(&path).unwrap(), CONFIG);
     }
 
     #[test]

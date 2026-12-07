@@ -21,6 +21,7 @@ let
       env.PROTON_ENABLE_WAYLAND = 1;
       defaultCompatTool = "GE-Proton";
       desktopUiScale = 1.25;
+      downloadSpeedLimit = 80000;
       desktopEntries.enable = true;
       libraryFolders = [ "/mnt/games" ];
       apps."105600" = {
@@ -182,6 +183,7 @@ let
     globalCompatTool = "GE-Proton";
     libraryFolders = [ "/mnt/games" ];
     desktopUiScale = 1.25;
+    downloadSpeedLimit = 80000;
     apps = {
       "105600" = {
         overlay = false;
