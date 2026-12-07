@@ -123,6 +123,7 @@ let
     desktopUiScale = scale;
     displayRatesAsBits = true;
     downloadSpeedLimit = 80000;
+    defaultAllowDownloadsWhileRunning = false;
     libraryFolders = [ "/home/alice/lib2" ];
     globalCompatTool = "GE-Proton";
     apps."620" = {
@@ -186,6 +187,7 @@ let
     run ${stateA}
     present '"DesktopUIScale"\s*"1.25"' "$config"
     present '"DownloadThrottleKbps"\s*"80000"' "$config"
+    present '"AllowDownloadsDuringGameplay"\s*"0"' "$config"
     present '"name"\s*"scn_tool"' "$config"
     absent 'user_tool' "$config"
     present '"displayratesasbits"\s*"1"' "$local"
@@ -236,6 +238,7 @@ let
     present '"DesktopUIScale"\s*"1"' "$config"
     present '"name"\s*"user_tool"' "$config"
     absent DownloadThrottleKbps "$config"
+    absent AllowDownloadsDuringGameplay "$config"
     present '"displayratesasbits"\s*"0"' "$local"
     absent OverlayAppEnable "$local"
     absent BetaKey "$manifest"

@@ -22,6 +22,7 @@ let
       defaultCompatTool = "GE-Proton";
       desktopUiScale = 1.25;
       downloadSpeedLimit = 80000;
+      defaultAllowDownloadsWhileRunning = false;
       desktopEntries.enable = true;
       libraryFolders = [ "/mnt/games" ];
       apps."105600" = {
@@ -184,6 +185,7 @@ let
     libraryFolders = [ "/mnt/games" ];
     desktopUiScale = 1.25;
     downloadSpeedLimit = 80000;
+    defaultAllowDownloadsWhileRunning = false;
     apps = {
       "105600" = {
         overlay = false;

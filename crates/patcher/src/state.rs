@@ -128,6 +128,8 @@ pub struct State {
     #[serde(default)]
     pub download_speed_limit: Option<u64>,
     #[serde(default)]
+    pub default_allow_downloads_while_running: Option<bool>,
+    #[serde(default)]
     pub apps: BTreeMap<u32, App>,
     #[serde(default)]
     pub shortcuts: BTreeMap<u32, Shortcut>,
@@ -183,6 +185,7 @@ mod tests {
         "displayRatesAsBits": true,
         "desktopUiScale": 1.25,
         "downloadSpeedLimit": 80000,
+        "defaultAllowDownloadsWhileRunning": false,
         "apps": {
             "620": {"compatTool": {"path": "/nix/store/z-tool"}, "beta": "prerelease", "language": "german",
                     "overlay": false, "steamInput": 2, "updateBehavior": 1, "backgroundDownloads": 2,
@@ -207,6 +210,7 @@ mod tests {
         );
         assert_eq!(state.desktop_ui_scale, Some(1.25));
         assert_eq!(state.download_speed_limit, Some(80000));
+        assert_eq!(state.default_allow_downloads_while_running, Some(false));
         let app = &state.apps[&620];
         assert_eq!(
             app.compat_tool,

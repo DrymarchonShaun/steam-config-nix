@@ -22,6 +22,13 @@ const SPEED_LIMIT: [&str; 5] = [
     "Steam",
     "DownloadThrottleKbps",
 ];
+const DOWNLOADS_DURING_GAMEPLAY: [&str; 5] = [
+    "InstallConfigStore",
+    "Software",
+    "Valve",
+    "Steam",
+    "AllowDownloadsDuringGameplay",
+];
 const SCALE: [&str; 3] = ["InstallConfigStore", "Accessibility", "DesktopUIScale"];
 
 pub fn format_g18(v: f64) -> String {
@@ -76,6 +83,10 @@ pub fn prepare(
     }
     if let Some(limit) = state.download_speed_limit {
         managed.set_leaf(&mut tree, &SPEED_LIMIT, &limit.to_string());
+    }
+    if let Some(allow) = state.default_allow_downloads_while_running {
+        let value = if allow { "1" } else { "0" };
+        managed.set_leaf(&mut tree, &DOWNLOADS_DURING_GAMEPLAY, value);
     }
     managed.revert(&mut tree);
     let delta = Delta::Keys(FILE.into(), managed.finish());
@@ -279,6 +290,30 @@ mod tests {
         apply(&steam, r#""downloadSpeedLimit": 0"#, &mut record);
         let text = fs::read_to_string(&path).unwrap();
         assert_eq!(value(&text, &key).as_deref(), Some("0"));
+        apply(&steam, "", &mut record);
+        assert!(record.keys.is_empty());
+        assert_eq!(fs::read_to_string(&path).unwrap(), CONFIG);
+    }
+
+    #[test]
+    fn writes_downloads_during_gameplay_and_removes_it_again() {
+        let steam = temp("config-gameplay-downloads");
+        let path = steam.join("config/config.vdf");
+        write(&path, CONFIG);
+        let key = [
+            "InstallConfigStore",
+            "Software",
+            "Valve",
+            "Steam",
+            "AllowDownloadsDuringGameplay",
+        ];
+        let mut record = Record::default();
+        for (allow, written) in [(true, "1"), (false, "0")] {
+            let extra = format!(r#""defaultAllowDownloadsWhileRunning": {allow}"#);
+            apply(&steam, &extra, &mut record);
+            let text = fs::read_to_string(&path).unwrap();
+            assert_eq!(value(&text, &key).as_deref(), Some(written));
+        }
         apply(&steam, "", &mut record);
         assert!(record.keys.is_empty());
         assert_eq!(fs::read_to_string(&path).unwrap(), CONFIG);

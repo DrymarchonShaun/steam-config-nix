@@ -181,6 +181,17 @@ in
       '';
     };
 
+    defaultAllowDownloadsWhileRunning = lib.mkOption {
+      type = with types; nullOr bool;
+      default = null;
+      example = false;
+      description = ''
+        Whether Steam downloads while a game is running, as in Settings > Downloads. `null` leaves the existing Steam setting alone.
+
+        This is Steam's own default, which an app's `allowDownloadsWhileRunning` can override.
+      '';
+    };
+
     desktopEntries.enable = lib.mkOption {
       type = types.bool;
       default = false;

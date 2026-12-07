@@ -58,6 +58,7 @@ let
   // lib.filterAttrs (_: v: v != null) {
     globalCompatTool = compatToolValue cfg.defaultCompatTool;
     inherit (cfg)
+      defaultAllowDownloadsWhileRunning
       displayRatesAsBits
       desktopUiScale
       downloadSpeedLimit
